@@ -1,26 +1,17 @@
-from datetime import datetime
+import src.utils.email_utils as email_utils
+import src.utils.date_utils as date_utils
+from src.core.enums import Folders
 from typing import Dict, TypedDict
-from enum import Enum
-import utils.email_utils as email_utils
-import utils.date_utils as date_utils
-
-
-class FolderType(Enum):
-    INBOX = "INBOX"
-    SENT = "SENT"
-    DRAFTS = "DRAFTS"
-    SPAM = "SPAM"
-    TRASH = "TRASH"
-    IMPORTANT = "IMPORTANT"
-    STARRED = "STARRED"
+from datetime import datetime
 
 
 class InboxMessage(TypedDict, total=False):
     is_read: bool
-    folder: FolderType
+    folder: Folders
     date: datetime
     sender: str
     subject: str
+
 
 def parse_email(message: list[Dict[str, str]]) -> InboxMessage:
     inbox_message: InboxMessage = {}
@@ -35,6 +26,6 @@ def parse_email(message: list[Dict[str, str]]) -> InboxMessage:
             case "date":
                 value = date_utils.parse_date(value)
         inbox_message[name] = value
-    inbox_message["folder"] = FolderType.INBOX
+    inbox_message["folder"] = Folders.INBOX
     inbox_message["is_read"] = False
     return inbox_message

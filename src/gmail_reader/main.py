@@ -1,7 +1,8 @@
+from src.core.db import Base, engine, Session, GmailMessage
+from src.gmail_reader.gmail_client import read_inbox
+from src.gmail_reader.email_parser import parse_email
+from src.core.enums import Folders
 import logging
-from core.db import Base, engine, Session, GmailMessage
-from gmail_reader.gmail_client import read_inbox
-from gmail_reader.email_parser import parse_email, FolderType
 
 logging.basicConfig(
     level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s"
@@ -18,7 +19,7 @@ def main():
                 from_id=parsed_email.get("from", ""),
                 subject=parsed_email.get("subject", ""),
                 received_date=parsed_email.get("date"),
-                folder=parsed_email.get("folder", FolderType.INBOX).value,
+                folder=parsed_email.get("folder", Folders.INBOX).value,
                 is_read=parsed_email.get("is_read", False),
             )
 

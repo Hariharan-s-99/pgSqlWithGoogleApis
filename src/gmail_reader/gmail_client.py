@@ -5,7 +5,7 @@ from google.auth.transport.requests import Request
 from googleapiclient.discovery import build
 from typing import Dict, Iterator, Union
 
-from core.config import TOKEN_FILE, CREDENTIALS_FILE, SCOPES, OAUTH_PORT
+from src.core.config import TOKEN_FILE, CREDENTIALS_FILE, SCOPES, OAUTH_PORT
 
 
 def get_credentials() -> Union[OAuthCredentials, ExternalCreds] | None:

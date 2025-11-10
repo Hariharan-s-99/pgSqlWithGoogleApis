@@ -1,7 +1,7 @@
 from sqlalchemy import create_engine, Column, Integer, DateTime, Boolean, Text
 from sqlalchemy.orm import declarative_base, sessionmaker
 
-from core.config import DATABASE_URL
+from src.core.config import DATABASE_URL
 
 Base = declarative_base()
 engine = create_engine(DATABASE_URL)

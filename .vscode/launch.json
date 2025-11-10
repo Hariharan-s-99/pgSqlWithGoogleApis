@@ -12,7 +12,19 @@
       "name": "Python: Debug Gmail Reader",
       "type": "debugpy",
       "request": "launch",
-      "module": "gmail_reader.main",
+      "module": "src.gmail_reader.main",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": true,
+      "env": {
+        "PYTHONPATH": "${workspaceFolder}"
+      }
+    },
+    {
+      "name": "Python: Debug Gmail Filter",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "src.gmail_filter.main",
       "cwd": "${workspaceFolder}",
       "console": "integratedTerminal",
       "justMyCode": true,
